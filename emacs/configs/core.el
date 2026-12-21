@@ -27,19 +27,36 @@
 (setq mouse-wheel-scroll-amount '(1 ((shift) . 5)))
 
 ;; font
+;; (set-face-attribute 'default nil
+;;                     :family "Source Han Mono"
+;;                     :height 150)
+
 (set-face-attribute 'default nil
                     :family "Consolas"
 		            :height 150)
 ;;(setq-default line-spacing 0.11)
 (dolist (charset '(han kana symbol cjk-misc bopomofo))
-  (set-fontset-font (frame-parameter nil 'font) charset
-                    (font-spec :family "LXGW WenKai" :size 20)))
+  (set-fontset-font t charset
+                    (font-spec :family "LXGW WenKai Mono" :size 15)))
 
 ;; interact
 (setq-default case-fold-search t)
 (setq use-short-answers t)
 
 ;; code
+(when (eq system-type 'windows-nt)
+  (add-to-list 'process-coding-system-alist
+               '("[cC][mM][dD][pP][rR][oO][xX][yY]" . (gbk-dos . gbk-dos)))
+  (add-to-list 'process-coding-system-alist
+               '("powershell\\.exe" . (gbk-dos . gbk-dos)))
+  (add-to-list 'process-coding-system-alist
+               '("cmd\\.exe" . (gbk-dos . gbk-dos)))
+  (add-hook 'shell-mode-hook
+            (lambda ()
+              (when (get-buffer-process (current-buffer))
+                (set-process-coding-system (get-buffer-process (current-buffer))
+                                           'gbk-dos 'gbk-dos)))))
+
 (setq-default indent-tabs-mode nil
               tab-width 4
               standard-indent 4
